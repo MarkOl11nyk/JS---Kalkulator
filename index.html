@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Kalkulator kalorii</h1>
+    <form action="obliczenie()">
+
+         <label for="wybor">Wybierz smak:</label><br>
+        <select name="wybor" id="wybor">
+            <option value="500">Dubajski</option>
+            <option value="400">Czekoladowy</option>
+            <option value="350">Różany</option>
+        </select> <br>
+
+        <input type="checkbox" id="lukier" value="100"><label for = "lukier">Lukier</label> <br>
+        <input type="checkbox" id="nadzienie" value="200"><label for = "nadzienie">X2 nadzienie</label> <br>
+
+        <input type="number" id="ilosc"  name="ilosc" min="1"   placeholder="Podaj ilość"> <br>
+        <button type="button" onclick="obliczenie()">Wynik</button>
+    </form>
+    <p id="wynik"></p>
+    <script>
+
+
+        function obliczenie()
+        {
+            let kcal = Number(document.getElementById("wybor").value);
+
+            let lukier=0;
+
+            if(document.getElementById("lukier").checked == true)
+            {
+                lukier+=100;
+            }
+
+            let nadzienie=0;
+
+            if(document.getElementById("nadzienie").checked == true)
+            {
+                nadzienie+=200;
+            }
+
+            let ilosc = parseInt(document.getElementById("ilosc").value);
+            
+
+            let oblicz = kcal+lukier+nadzienie;
+            let wynik = oblicz*ilosc;
+
+
+            if(wynik>=2000)
+            {
+                document.getElementById("wynik").innerHTML="Tłuścioszku to za duzo! Zjadłeś " + wynik +" kcal";   
+            }
+            
+            else if(wynik<2000)
+            {
+                document.getElementById("wynik").innerHTML="Smacznego.Zjadłeś " + wynik + " kcal";
+            }
+
+
+
+            
+            
+        
+
+
+
+        }
+    </script>
+</body>
+</html>
